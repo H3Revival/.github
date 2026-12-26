@@ -10,7 +10,7 @@
 ![Release](https://img.shields.io/badge/V1-In%20development-amber)
 ![Firmware](https://img.shields.io/badge/Firmware-Not%20released-lightgrey)
 
-[Mission](#mission) · [Hardware](#hardware) · [Architecture](#architecture) · [Roadmap](#roadmap) · [Community](#community)
+[Official website](https://h3revival.github.io/) · [Mission](#mission) · [Hardware](#hardware) · [Architecture](#architecture) · [Roadmap](#roadmap) · [Community](#community)
 
 </div>
 
