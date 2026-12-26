@@ -1,0 +1,44 @@
+name: Bug report
+description: Report a reproducible software or hardware compatibility problem
+title: "[Bug]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        V1 is under development. Do not report security vulnerabilities here; see the security policy.
+  - type: input
+    id: board
+    attributes:
+      label: Board and hardware revision
+      placeholder: Q44 V5.0_20200929
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Software version or commit
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior and relevant logs
+      description: Remove secrets and personal information before sharing.
+    validations:
+      required: true
+  - type: textarea
+    id: recovery
+    attributes:
+      label: Recovery attempts and additional context
