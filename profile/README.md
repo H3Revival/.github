@@ -7,10 +7,10 @@
 **An independent open-source initiative for Allwinner H3 devices.**
 
 ![Platform](https://img.shields.io/badge/Platform-Allwinner%20H3-334155)
-![Release](https://img.shields.io/badge/V1-In%20development-amber)
+![Release](https://img.shields.io/badge/V1-In%20development-d97706)
 ![Firmware](https://img.shields.io/badge/Firmware-Not%20released-lightgrey)
 
-[Official website](https://h3revival.github.io/) · [Mission](#mission) · [Hardware](#hardware) · [Architecture](#architecture) · [Roadmap](#roadmap) · [Community](#community)
+[English](https://h3revival.github.io/) · [Português](https://h3revival.github.io/pt-br/) · [Mission](#mission) · [Hardware](#hardware) · [Architecture](#architecture) · [Roadmap](#roadmap) · [Community](#community)
 
 </div>
 
@@ -74,7 +74,12 @@ V1 will establish the baseline for subsequent modernization. Before the first fi
 
 H3 Revival welcomes interest from embedded Linux developers, firmware researchers and owners of aging Allwinner H3 devices.
 
-Contribution guidelines, issue reporting instructions, build documentation and release verification procedures are planned for the initial public release.
+- [Ask a question or share an idea](https://github.com/orgs/H3Revival/discussions) in English or Portuguese.
+- [Document an H3 board](https://github.com/H3Revival/.github/issues/new?template=hardware_support.yml) with its exact revision and any known components. No flashing is needed.
+- [Improve the website or translation](https://github.com/H3Revival/h3revival.github.io) or [read the contribution guide](https://github.com/H3Revival/.github/blob/main/CONTRIBUTING.md).
+- [Report a security concern privately](https://github.com/H3Revival/.github/blob/main/SECURITY.md).
+
+**Em português** — [Conheça o projeto](https://h3revival.github.io/pt-br/) e [participe das discussões](https://github.com/orgs/H3Revival/discussions). A V1 ainda está em desenvolvimento. Não há ROM disponível para instalação.
 
 The project is independent and is not affiliated with Allwinner or Google. Upstream components remain subject to their respective licenses.
 

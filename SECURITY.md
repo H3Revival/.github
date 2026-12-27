@@ -6,7 +6,12 @@ No firmware release is currently available. V1 is under development; supported v
 
 ## Reporting a vulnerability
 
-Please use GitHub's private vulnerability reporting feature in the affected repository if it is enabled. If it is unavailable, open a public issue requesting a private contact channel without disclosing vulnerability details, exploit code, credentials or sensitive logs.
+Use the private GitHub form for the affected repository.
+
+- [Website, deployment or translation content](https://github.com/H3Revival/h3revival.github.io/security/advisories/new)
+- [Organization profile, community files or shared templates](https://github.com/H3Revival/.github/security/advisories/new)
+
+For future repositories use their Security tab. If private reporting is unavailable, request a private contact channel without posting any vulnerability details in public.
 
 Include affected versions, board details, impact and reproduction information through the private channel. Redact secrets and personal information.
 

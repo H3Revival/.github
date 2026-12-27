@@ -21,7 +21,8 @@ body:
   - type: textarea
     id: evidence
     attributes:
-      label: Board photos, original firmware and sanitized boot logs
+      label: Board photos, firmware version and sanitized boot excerpts
+      description: Share only material you can publish. Do not upload firmware, backups, APKs or identifiers.
   - type: textarea
     id: peripherals
     attributes:

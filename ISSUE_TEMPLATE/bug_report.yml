@@ -1,5 +1,6 @@
 name: Bug report
-description: Report a reproducible software or hardware compatibility problem
+description: Report a documentation error or a reproducible project problem
+labels: ["bug"]
 title: "[Bug]: "
 body:
   - type: markdown
@@ -9,14 +10,12 @@ body:
   - type: input
     id: board
     attributes:
-      label: Board and hardware revision
+      label: Board and hardware revision, if relevant
       placeholder: Q44 V5.0_20200929
-    validations:
-      required: true
   - type: input
     id: version
     attributes:
-      label: Software version or commit
+      label: Affected page, software version or commit
     validations:
       required: true
   - type: textarea

@@ -8,7 +8,9 @@ V1 is under development. Firmware and implementation sources are planned for pub
 
 ## Contribution guidelines
 
-- Use English for technical discussions where possible.
+- English and Brazilian Portuguese are welcome. Perguntas e contribuições em português são bem-vindas.
+- [Ask questions](https://github.com/orgs/H3Revival/discussions), [share board details](https://github.com/H3Revival/.github/issues/new?template=hardware_support.yml) or [report a website problem](https://github.com/H3Revival/h3revival.github.io/issues/new/choose).
+- Check existing discussions and issues before opening a new one. A photo of the board markings is useful if you already have one. No device modifications are required.
 - Keep changes focused and explain the problem, rationale and scope.
 - Identify affected boards, peripherals and software versions.
 - Follow the repository's architecture, specifications and upstream licensing requirements.
