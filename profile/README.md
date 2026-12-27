@@ -1,6 +1,6 @@
 <div align="center">
 
-# H3 Revival
+<h1><img src="https://raw.githubusercontent.com/H3Revival/.github/main/profile/wordmark.png" width="234" alt="H3 Revival"></h1>
 
 ### Old hardware. New possibilities.
 
