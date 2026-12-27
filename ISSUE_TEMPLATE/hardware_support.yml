@@ -1,0 +1,28 @@
+name: Hardware compatibility request
+description: Submit evidence about an Allwinner H3 board
+title: "[Hardware]: "
+body:
+  - type: markdown
+    attributes:
+      value: Do not flash unverified firmware. Remove serial numbers, MAC addresses and secrets from attachments.
+  - type: input
+    id: board
+    attributes:
+      label: Board model and revision
+    validations:
+      required: true
+  - type: textarea
+    id: components
+    attributes:
+      label: SoC, RAM, storage and Wi-Fi chipset
+      description: Unknown values are acceptable.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Board photos, original firmware and sanitized boot logs
+  - type: textarea
+    id: peripherals
+    attributes:
+      label: Peripheral inventory and additional context
