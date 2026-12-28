@@ -17,7 +17,7 @@ Board revision and photographs, SoC, RAM, storage type and chip markings, Wi-Fi 
 
 Do not flash firmware or modify storage to submit a report. Hardware inspection must be safe and non-destructive. Reports do not imply a commitment to support a device.
 
-## Q44 experimental physical baseline — 2026-12-27
+## Q44 hardware and validation status
 
 | Component | Observation |
 | --- | --- |
