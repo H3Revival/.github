@@ -29,7 +29,7 @@ Our priorities are hardware compatibility, performance, data integrity, recovera
 | Board | Q44 V5.0_20200929 |
 | SoC | Allwinner H3 |
 | CPU architecture | ARM Cortex-A7 (32-bit) |
-| RAM | 1 GiB |
+| RAM | 1 GiB DDR3 (576 MHz in stock firmware) |
 | Storage | Raw NAND (ECC/NFTL observed; exact chip unconfirmed) |
 | Original kernel | Linux 4.4.55 |
 | Serial console | UART, 115200 8N1 |
@@ -37,6 +37,33 @@ Our priorities are hardware compatibility, performance, data integrity, recovera
 | Support status | Experimental; first physical Linux boot confirmed |
 
 The initial target is a single board. Support for other H3 devices will require separate validation; sharing a SoC does not guarantee firmware compatibility.
+
+## Stock firmware vs. H3 Revival V1
+
+| Component | Stock firmware (UART evidence) | H3 Revival V1 |
+| --- | --- | --- |
+| Bootloader | U-Boot 2014.07 (2020 build) | U-Boot 2018.05 (target) |
+| Linux | 4.4.55, SMP PREEMPT | 4.9.170 (physical RAM boot confirmed) |
+| Android | Android 7.0 SDK indicated by driver path; exact version unverified | Android 10 TV (physical boot pending) |
+| CPU | 4 ARM Cortex-A7 cores initialized; 1008 MHz at bootloader | CPU0 confirmed; SMP pending |
+| RAM | 1 GiB DDR3, 576 MHz | 1 GiB recognized; same hardware |
+| Memory at kernel boot | 597.8 MiB available; 400 MiB CMA reserved | About 973.9 MiB in experimental initramfs; final Android configuration pending |
+| Swap | 128 MiB zram | Configuration pending |
+| NAND / NFTL | Raw NAND, 14 partitions; vendor NFTL; ECC and mapping recovery errors observed | New storage stack under validation; installation pending |
+| Filesystems | ext4 (system, cache, data); VFAT (Reserve0) | Final layout pending |
+| GPU / video | Mali Utgard driver, 576 MHz; Cedar VE driver | Acceleration pending validation |
+| Wi-Fi | XR819 / XRadio XR_V02.15.41, SDIO 50 MHz; firmware startup observed | Compatibility pending |
+| Ethernet | Sunxi GMAC, PHY ID 0x00441400; link not established in capture | Pending |
+| USB | 4 EHCI and 4 OHCI controllers registered; USB gadget configured | Pending |
+| HDMI | Display initialized; CEC disabled in driver | Output and CEC pending |
+| Audio | ALSA codec, HDMI and SPDIF registered | Pending |
+| IR / SD / RTC | IR NEC/RC5 handlers, SDC0 card detect, RTC registered | Pending |
+| UART | ttyS0, 115200 8N1; ttyS1 registered | Serial console confirmed |
+| SELinux | Permissive observed despite enforcing boot argument | Enforcing in experimental Linux; Android policy pending |
+| Recovery | Vendor boot/recovery and USB burn mechanisms | FEL RAM boot confirmed; independent recovery agent target |
+| Performance | Baseline not benchmarked | No comparative benchmarks yet |
+
+Boot-time memory figures are not comparable Android runtime benchmarks: the experimental initramfs does not yet include the final multimedia reservations and services. Driver registration does not establish peripheral functionality. Stock Android version and exact NAND chip remain unconfirmed. V1 is not released.
 
 ## Architecture
 
