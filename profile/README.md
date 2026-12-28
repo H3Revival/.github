@@ -31,9 +31,15 @@ Our priorities are hardware compatibility, performance, data integrity, recovera
 | CPU architecture | ARM Cortex-A7 (32-bit) |
 | Storage | Raw NAND |
 | Wireless | XR819 |
-| Support status | Under development; hardware validation pending |
+| Support status | Experimental; first physical Linux boot confirmed |
 
 The initial target is a single board. Support for other H3 devices will require separate validation; sharing a SoC does not guarantee firmware compatibility.
+
+## Development milestone — 27 December 2026
+
+The Q44 original firmware boot was captured over UART, reaching Linux 4.4.55 and Android. The project subsequently booted Linux 4.9.170 from RAM on the physical board via FEL, reaching its own initramfs and PID 1 with SELinux enforcing. DDR initialization, 1 GiB RAM, CPU0, serial console, timer and interrupt controller were confirmed in this test.
+
+Android 10 TV has run in emulation, but its physical boot remains unconfirmed. NAND installation, multicore operation and peripheral compatibility remain pending. This is an experimental milestone, not a firmware release or board certification.
 
 ## Architecture
 
