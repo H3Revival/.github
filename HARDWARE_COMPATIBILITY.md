@@ -17,17 +17,30 @@ Board revision and photographs, SoC, RAM, storage type and chip markings, Wi-Fi 
 
 Do not flash firmware or modify storage to submit a report. Hardware inspection must be safe and non-destructive. Reports do not imply a commitment to support a device.
 
-## Q44 hardware and validation status
+## Q44 — Stock firmware vs. H3 Revival V1
 
-| Component | Observation |
-| --- | --- |
-| UART | Original boot captured at 115200 8N1; serial console also observed with experimental Linux |
-| Original firmware | Linux 4.4.55 and Android boot observed; HDMI output confirmed on original firmware |
-| RAM | 1 GiB recognized; approximately 973.9 MiB available in experimental Linux |
-| BootROM / FEL | RAM boot demonstrated |
-| Experimental Linux | 4.9.170, Cortex-A7 CPU0, timer/GIC, initramfs, PID 1 and SELinux enforcing observed |
-| NAND | Original boot logs show ECC/NFTL activity; Samsung K9GCGD8U0F is a candidate identification, not physically confirmed |
-| Android 10 TV | Emulation demonstrated; physical boot inconclusive |
-| Peripherals | HDMI, USB, Ethernet and XR819 remain unvalidated for the new stack |
+| Component | Stock firmware (UART evidence) | H3 Revival V1 |
+| --- | --- | --- |
+| Bootloader | U-Boot 2014.07 (2020 build) | U-Boot 2018.05 (target) |
+| Linux | 4.4.55, SMP PREEMPT | 4.9.170 (physical RAM boot confirmed) |
+| Android | Android 7.0 SDK indicated by driver path; exact version unverified | Android 10 TV (physical boot pending) |
+| CPU | 4 ARM Cortex-A7 cores initialized; 1008 MHz at bootloader | CPU0 confirmed; SMP pending |
+| RAM | 1 GiB DDR3, 576 MHz | 1 GiB recognized; same hardware |
+| Memory at kernel boot | 597.8 MiB available; 400 MiB CMA reserved | About 973.9 MiB in experimental initramfs; final Android configuration pending |
+| Swap | 128 MiB zram | Configuration pending |
+| NAND / NFTL | Raw NAND, 14 partitions; vendor NFTL; ECC and mapping recovery errors observed | New storage stack under validation; installation pending |
+| Filesystems | ext4 (system, cache, data); VFAT (Reserve0) | Final layout pending |
+| GPU / video | Mali Utgard driver, 576 MHz; Cedar VE driver | Acceleration pending validation |
+| Wi-Fi | XR819 / XRadio XR_V02.15.41, SDIO 50 MHz; firmware startup observed | Compatibility pending |
+| Ethernet | Sunxi GMAC, PHY ID 0x00441400; link not established in capture | Pending |
+| USB | 4 EHCI and 4 OHCI controllers registered; USB gadget configured | Pending |
+| HDMI | Display initialized; CEC disabled in driver | Output and CEC pending |
+| Audio | ALSA codec, HDMI and SPDIF registered | Pending |
+| IR / SD / RTC | IR NEC/RC5 handlers, SDC0 card detect, RTC registered | Pending |
+| UART | ttyS0, 115200 8N1; ttyS1 registered | Serial console confirmed |
+| SELinux | Permissive observed despite enforcing boot argument | Enforcing in experimental Linux; Android policy pending |
+| Recovery | Vendor boot/recovery and USB burn mechanisms | FEL RAM boot confirmed; independent recovery agent target |
+| Performance | Baseline not benchmarked | No comparative benchmarks yet |
 
-Original firmware observations do not establish compatibility of the new stack. NAND installation remains blocked pending validation; no firmware is available for flashing.
+Boot-time memory figures are not comparable Android runtime benchmarks: the experimental initramfs does not yet include the final multimedia reservations and services. Driver registration does not establish peripheral functionality. Stock Android version and exact NAND chip remain unconfirmed. V1 is not released.
+
