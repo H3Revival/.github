@@ -19,11 +19,19 @@ Do not flash firmware or modify storage to submit a report. Hardware inspection 
 
 ## Q44 — Stock firmware vs. H3 Revival V1
 
+### V1 test results · 28 December 2026
+
+On the Q44, Android 10 reached first-stage init in RAM and stopped as planned before mounting partitions. A full Android boot on the board and HDMI output remain unverified.
+
+In QEMU with an emulated H3 and 1 GiB of RAM, Android completed boot and displayed the Leanback launcher. Opening Settings directly and pressing Home returned to the same launcher session. Down and OK alone did not open Settings.
+
+Enabling kernel memory accounting for Android’s low-memory killer stopped the repeated launcher exits in follow-up tests. The last run reported 276 MiB available. This figure applies only to the emulator.
+
 | Component | Stock firmware (UART evidence) | H3 Revival V1 |
 | --- | --- | --- |
 | Bootloader | U-Boot 2014.07 (2020 build) | U-Boot 2018.05 (target) |
 | Linux | 4.4.55, SMP PREEMPT | 4.9.170 (physical RAM boot confirmed) |
-| Android | Android 7.0 SDK indicated by driver path; exact version unverified | Android 10 TV (physical boot pending) |
+| Android | Android 7.0 SDK indicated by driver path; exact version unverified | Android 10 TV launcher in QEMU. First-stage init on Q44. |
 | CPU | 4 ARM Cortex-A7 cores initialized; 1008 MHz at bootloader | CPU0 confirmed; SMP pending |
 | RAM | 1 GiB DDR3, 576 MHz | 1 GiB recognized; same hardware |
 | Memory at kernel boot | 597.8 MiB available; 400 MiB CMA reserved | About 973.9 MiB in experimental initramfs; final Android configuration pending |
@@ -38,7 +46,7 @@ Do not flash firmware or modify storage to submit a report. Hardware inspection 
 | Audio | ALSA codec, HDMI and SPDIF registered | Pending |
 | IR / SD / RTC | IR NEC/RC5 handlers, SDC0 card detect, RTC registered | Pending |
 | UART | ttyS0, 115200 8N1; ttyS1 registered | Serial console confirmed |
-| SELinux | Permissive observed despite enforcing boot argument | Enforcing in experimental Linux; Android policy pending |
+| SELinux | Permissive observed despite enforcing boot argument | Enforcing in Q44 first-stage init and emulated Android. Policy validation ongoing. |
 | Recovery | Vendor boot/recovery and USB burn mechanisms | FEL RAM boot confirmed; independent recovery agent target |
 | Performance | Baseline not benchmarked | No comparative benchmarks yet |
 
