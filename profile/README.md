@@ -48,7 +48,7 @@ In a separate test on the board, Android 10 reached first-stage init and stopped
 
 In QEMU with an emulated H3 and 1 GiB of RAM, Android completed boot and displayed the Leanback launcher. Opening Settings directly and pressing Home returned to the same launcher session. Down and OK alone did not open Settings.
 
-Enabling kernel memory accounting for Android’s low-memory killer stopped the repeated launcher exits in follow-up tests. The last run reported 276 MiB available. This figure applies only to the emulator.
+Enabling kernel memory accounting for Android’s low-memory killer stopped the repeated launcher exits in follow-up tests. An earlier emulated run reported 276 MiB available. In a new QEMU test, the Android compositor used two 720p framebuffer pages. After correcting red and blue channel order, the launcher matched the reference frame pixel for pixel. The host verified the volumes with a development key. Service crashes and SELinux denials remain under investigation. Android over HDMI on the Q44 is still pending.
 
 | Component | Stock firmware (UART evidence) | H3 Revival V1 |
 | --- | --- | --- |
