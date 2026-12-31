@@ -19,9 +19,11 @@ Do not flash firmware or modify storage to submit a report. Hardware inspection 
 
 ## Q44 — Stock firmware vs. H3 Revival V1
 
-### V1 test results · 28 December 2026
+### V1 test results · 31 December 2026
 
-On the Q44, Android 10 reached first-stage init in RAM and stopped as planned before mounting partitions. A full Android boot on the board and HDMI output remain unverified.
+The Q44 V5.0 displayed the H3 Revival title and color bars on a TV over HDMI. The operator confirmed that the image stayed visible. Linux 4.9.170 ran from RAM with USB power only. The test requested 720p at 60 Hz and made no NAND writes. The HDMI supply voltage and received timing were not measured.
+
+In a separate test on the board, Android 10 reached first-stage init and stopped before mounting partitions. Integrating the launcher with HDMI output is still in progress.
 
 In QEMU with an emulated H3 and 1 GiB of RAM, Android completed boot and displayed the Leanback launcher. Opening Settings directly and pressing Home returned to the same launcher session. Down and OK alone did not open Settings.
 
@@ -42,10 +44,10 @@ Enabling kernel memory accounting for Android’s low-memory killer stopped the 
 | Wi-Fi | XR819 / XRadio XR_V02.15.41, SDIO 50 MHz; firmware startup observed | Compatibility pending |
 | Ethernet | Sunxi GMAC, PHY ID 0x00441400; link not established in capture | Pending |
 | USB | 4 EHCI and 4 OHCI controllers registered; USB gadget configured | Pending |
-| HDMI | Display initialized; CEC disabled in driver | Output and CEC pending |
+| HDMI | Display initialized; CEC disabled in driver | Diagnostic image confirmed on TV. CEC pending. |
 | Audio | ALSA codec, HDMI and SPDIF registered | Pending |
 | IR / SD / RTC | IR NEC/RC5 handlers, SDC0 card detect, RTC registered | Pending |
-| UART | ttyS0, 115200 8N1; ttyS1 registered | Serial console confirmed |
+| UART | ttyS0, 115200 8N1; ttyS1 registered | Worked in earlier tests. The HDMI test produced no serial log. |
 | SELinux | Permissive observed despite enforcing boot argument | Enforcing in Q44 first-stage init and emulated Android. Policy validation ongoing. |
 | Recovery | Vendor boot/recovery and USB burn mechanisms | FEL RAM boot confirmed; independent recovery agent target |
 | Performance | Baseline not benchmarked | No comparative benchmarks yet |
