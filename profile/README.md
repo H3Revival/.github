@@ -44,7 +44,7 @@ The initial target is a single board. Support for other H3 devices will require 
 
 The Q44 V5.0 displayed the H3 Revival title and color bars on a TV over HDMI. The operator confirmed that the image stayed visible. Linux 4.9.170 ran from RAM with USB power only. The test requested 720p at 60 Hz and made no NAND writes. The HDMI supply voltage and received timing were not measured.
 
-On January 1, 2027, the operator confirmed that the Android 10 TV launcher was visible over HDMI on a physical Q44 V5.0 running from RAM. The screen was first observed after an unattended interval. Boot time, the effect of the cache change and remote control navigation remain unverified.
+On January 2, 2027, the physical Q44 V5.0 displayed the Android 10 TV launcher over HDMI with all four cores online. SurfaceFlinger reported Mali-400 MP. Android signaled boot completion at 181.3 seconds of kernel uptime. Reserving contiguous memory early allowed all three 720p output buffers to be allocated. The remote moved focus in both directions, but successive frames during navigation were roughly 2.6 seconds apart. Colors were distorted. This experimental RAM boot did not test NAND installation or video decoding.
 
 In QEMU with an emulated H3 and 1 GiB of RAM, Android completed boot and displayed the Leanback launcher. Opening Settings directly and pressing Home returned to the same launcher session. Down and OK alone did not open Settings.
 
@@ -55,20 +55,20 @@ Enabling kernel memory accounting for Android’s low-memory killer stopped the 
 | Bootloader | U-Boot 2014.07 (2020 build) | U-Boot 2018.05 (target) |
 | Linux | 4.4.55, SMP PREEMPT | 4.9.170 (physical RAM boot confirmed) |
 | Android | Android 7.0 SDK indicated by driver path; exact version unverified | Android 10 TV launcher visible in QEMU and on the physical Q44 via HDMI. |
-| CPU | 4 ARM Cortex-A7 cores initialized; 1008 MHz at bootloader | CPU0 confirmed; SMP pending |
+| CPU | 4 ARM Cortex-A7 cores initialized; 1008 MHz at bootloader | All four cores online in Android |
 | RAM | 1 GiB DDR3, 576 MHz | 1 GiB recognized; same hardware |
 | Memory at kernel boot | 597.8 MiB available; 400 MiB CMA reserved | About 973.9 MiB in experimental initramfs; final Android configuration pending |
 | Swap | 128 MiB zram | Configuration pending |
 | NAND / NFTL | Raw NAND, 14 partitions; vendor NFTL; ECC and mapping recovery errors observed | New storage stack under validation; installation pending |
 | Filesystems | ext4 (system, cache, data); VFAT (Reserve0) | Final layout pending |
-| GPU / video | Mali Utgard driver, 576 MHz; Cedar VE driver | Acceleration pending validation |
+| GPU / video | Mali Utgard driver, 576 MHz; Cedar VE driver | Mali-400 MP in the launcher, color and performance issues open. Video decoding unverified. |
 | Wi-Fi | XR819 / XRadio XR_V02.15.41, SDIO 50 MHz; firmware startup observed | Compatibility pending |
 | Ethernet | Sunxi GMAC, PHY ID 0x00441400; link not established in capture | Pending |
 | USB | 4 EHCI and 4 OHCI controllers registered; USB gadget configured | Pending |
 | HDMI | Display initialized; CEC disabled in driver | Launcher confirmed on TV. CEC pending. |
 | Audio | ALSA codec, HDMI and SPDIF registered | Pending |
 | IR / SD / RTC | IR NEC/RC5 handlers, SDC0 card detect, RTC registered | Pending |
-| UART | ttyS0, 115200 8N1; ttyS1 registered | Worked in earlier tests. The HDMI test produced no serial log. |
+| UART | ttyS0, 115200 8N1; ttyS1 registered | RAM boot log captured. |
 | SELinux | Permissive observed despite enforcing boot argument | Enforcing in Q44 first-stage init and emulated Android. Policy validation ongoing. |
 | Recovery | Vendor boot/recovery and USB burn mechanisms | FEL RAM boot confirmed; independent recovery agent target |
 | Performance | Baseline not benchmarked | No comparative benchmarks yet |
